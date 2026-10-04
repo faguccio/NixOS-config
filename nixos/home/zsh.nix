@@ -24,8 +24,6 @@
     # Home Manager's direnv module automatically integrates with fish.
     programs.direnv.enable = true;
 
-
-  home-manager.users.f4g4 = {
     programs.zsh = {
       enable = true;
 

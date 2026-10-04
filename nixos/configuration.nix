@@ -19,8 +19,10 @@
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.efi.efiSysMountPoint = "/efi";
+  boot.loader.systemd-boot.xbootldrMountPoint = "/boot";
 
-  boot.loader.systemd-boot.configurationLimit = 1;
+  boot.loader.systemd-boot.configurationLimit = 10;
 
   networking.hostName = "Gesicht"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -102,10 +104,17 @@
   virtualisation.libvirtd.enable = true;
 
   # For garbage colection
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 20d";
+  nix = {
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 20d";
+    };
+    settings = {
+      auto-optimise-store = true;
+      max-jobs = 2;
+      cores = 4;
+    };
   };
 
   programs.nix-ld.enable = true;
@@ -114,13 +123,6 @@
     # Your rule goes here
     SUBSYSTEM=="usb", ATTR{idVendor}=="2717", ATTR{idProduct}=="ff48", MODE="0666", GROUP="plugdev"
   '';
-
-  # Optimizing storage by hardlinking
-  nix.settings = {
-    auto-optimise-store = true;
-    max-jobs = 2;
-    cores = 4;
-  };
 
   ### Power Management
   hardware.intel-gpu-tools.enable = true;
