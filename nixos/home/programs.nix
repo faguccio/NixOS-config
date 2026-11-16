@@ -14,18 +14,11 @@
         "vscode"
       ];
 
-    # programs.vscode = {
-    #   enable = true;
-    #   extensions = with pkgs.##vscode-extensions; [
-    #     rust-lang.rust-analyzer
-    #     dracula-theme.theme-dracula
-    #     yzhang.markdown-all-in-one
-    #   ];
-    # };
-
     programs.vscode = {
       enable = true;
-      package = pkgs.vscode.fhsWithPackages (ps: with ps; [rustup zlib openssl.dev pkg-config]);
+      # Apply the override to the base vscode package, THEN use fhsWithPackages
+      package = (pkgs.vscode.override {useVSCodeRipgrep = true;})
+    .fhsWithPackages (ps: with ps; [rustup zlib openssl.dev pkg-config]);
     };
 
     programs.helix = {
