@@ -17,6 +17,7 @@
         which-key-nvim
         telescope-nvim
         telescope-fzf-native-nvim
+        plenary-nvim
         nvim-tree-lua
         (nvim-treesitter.withPlugins (parsers:
           with parsers; [
