@@ -18,6 +18,7 @@
       inter
       iosevka
       jetbrains-mono
+      nerd-fonts.jetbrains-mono
       lato
       liberation-sans-narrow
       liberation_ttf

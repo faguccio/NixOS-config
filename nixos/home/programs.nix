@@ -247,9 +247,11 @@ in {
       nix-direnv.enable = true;
     };
 
-    # Ghostty's default font size is 14pt; raise it slightly for readability.
+    # Nerd Font glyphs keep icons in terminal tools (e.g. nvim-tree) intact.
     xdg.configFile."ghostty/config".text = ''
+      font-family = JetBrainsMono Nerd Font
       font-size = 15
+      theme = TokyoNight
     '';
 
     programs.foot = {
