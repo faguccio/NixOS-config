@@ -43,7 +43,7 @@ in {
 
       config = rec {
         modifier = "Mod4";
-        terminal = "foot";
+        terminal = "ghostty";
         startup = [];
 
         bars = [

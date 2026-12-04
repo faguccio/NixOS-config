@@ -247,6 +247,11 @@ in {
       nix-direnv.enable = true;
     };
 
+    # Ghostty's default font size is 14pt; raise it slightly for readability.
+    xdg.configFile."ghostty/config".text = ''
+      font-size = 15
+    '';
+
     programs.foot = {
       enable = true;
 

@@ -49,6 +49,7 @@ in {
     vim
     wget
     git
+    ghostty
 
     home-manager
     wl-clipboard
