@@ -50,7 +50,6 @@ in {
     wget
     git
     ghostty
-    codex
 
     home-manager
     wl-clipboard
