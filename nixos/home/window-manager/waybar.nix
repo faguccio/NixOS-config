@@ -181,6 +181,9 @@ in {
           ];
         };
         "battery" = {
+          # Avoid watching transient Logitech peripheral batteries.
+          bat = "BAT0";
+          adapter = "AC";
           states = {
             good = 95;
             warning = 40;
