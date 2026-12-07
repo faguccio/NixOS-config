@@ -48,6 +48,7 @@ in {
   environment.systemPackages = with pkgs; [
     vim
     wget
+    ripgrep
     git
     ghostty
 
