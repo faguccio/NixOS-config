@@ -49,6 +49,7 @@ in {
     vim
     wget
     ripgrep
+    bubblewrap
     git
     ghostty
 
