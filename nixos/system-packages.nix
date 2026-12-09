@@ -87,6 +87,7 @@ in {
     gnumake
     killall
     obsidian
+    (pkgs.callPackage ./packages/orca-stably.nix {})
 
     traceroute
     dig
