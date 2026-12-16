@@ -123,6 +123,7 @@ in {
         };
 
         keybindings = mkOptionDefault {
+          "${modifier}+Shift+Return" = "exec ${alacritty}/bin/alacritty";
           "${modifier}+e" = "exec ${firefox}/bin/firefox";
           "${modifier}+n" = "exec thunar";
           "${modifier}+o" = "exec ${obsidian}/bin/obsidian";

@@ -258,6 +258,15 @@ in {
       theme = TokyoNight
     '';
 
+    programs.alacritty = {
+      enable = true;
+      theme = "tokyo_night";
+      settings.font = {
+        normal.family = "JetBrainsMono Nerd Font";
+        size = 15.0;
+      };
+    };
+
     programs.foot = {
       enable = true;
 
