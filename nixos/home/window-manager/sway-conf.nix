@@ -12,6 +12,14 @@ with pkgs; let
   regular4 = "#8CAAEE"; # blue
 
   modifier = "Mod4";
+  alacrittyWithLastDirectory = pkgs.writeShellScript "alacritty-last-directory" ''
+    exec ${pkgs.fish}/bin/fish -c '
+      if set -q alacritty_last_directory; and test -d "$alacritty_last_directory"
+        exec ${pkgs.alacritty}/bin/alacritty --working-directory "$alacritty_last_directory"
+      end
+      exec ${pkgs.alacritty}/bin/alacritty
+    '
+  '';
 in {
   security.pam.services.swaylock = {};
 
@@ -43,7 +51,7 @@ in {
 
       config = rec {
         modifier = "Mod4";
-        terminal = "ghostty";
+        terminal = "${alacrittyWithLastDirectory}";
         startup = [];
 
         bars = [
@@ -123,7 +131,7 @@ in {
         };
 
         keybindings = mkOptionDefault {
-          "${modifier}+Shift+Return" = "exec ${alacritty}/bin/alacritty";
+          "${modifier}+Shift+Return" = "exec ${ghostty}/bin/ghostty";
           "${modifier}+e" = "exec ${firefox}/bin/firefox";
           "${modifier}+n" = "exec thunar";
           "${modifier}+o" = "exec ${obsidian}/bin/obsidian";

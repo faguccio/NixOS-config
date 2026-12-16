@@ -13,6 +13,16 @@
     programs.fish = {
       enable = true;
 
+      # Universal variables persist across Fish sessions, including new windows.
+      interactiveShellInit = ''
+        if test "$TERM" = alacritty
+          function __alacritty_remember_directory --on-variable PWD
+            set --universal alacritty_last_directory "$PWD"
+          end
+          __alacritty_remember_directory
+        end
+      '';
+
       shellAliases = {
         ll = "eza -l";
         ls = "eza";
