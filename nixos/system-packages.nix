@@ -4,6 +4,8 @@
   lib,
   ...
 }: let
+  # Upstream development build, pinned for reproducible rebuilds.
+  opencodeNightly = builtins.getFlake "github:anomalyco/opencode/fe33a4c98e4a14214468a539be29f4b62311c67e";
   unstableTarball =
     fetchTarball
     https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz;
@@ -76,6 +78,7 @@ in {
     pinentry-curses
     btop
     lazygit
+    opencodeNightly.packages.${pkgs.stdenv.hostPlatform.system}.default
     nix-tree
     dut
 
