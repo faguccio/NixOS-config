@@ -2,26 +2,19 @@
   config,
   pkgs,
   lib,
+  inputs,
   ...
 }: let
-  # Upstream development build, pinned for reproducible rebuilds.
-  opencodeNightly = builtins.getFlake "github:anomalyco/opencode/fe33a4c98e4a14214468a539be29f4b62311c67e";
-  unstableTarball =
-    fetchTarball
-    https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz;
+  opencodeNightly = inputs.opencode;
 in {
-  imports = [
-    # Include the results of the hardware scan.
-    /etc/nixos/hardware-configuration.nix
-  ];
-
   nixpkgs.config = {
     allowUnfree = true;
     permittedInsecurePackages = [
       "electron-39.8.10"
     ];
     packageOverrides = pkgs: {
-      unstable = import unstableTarball {
+      unstable = import inputs.nixpkgs-unstable {
+        system = pkgs.stdenv.hostPlatform.system;
         config = config.nixpkgs.config;
       };
     };

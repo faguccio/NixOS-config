@@ -1,9 +1,7 @@
 {pkgs, ...}: {
   imports = [
-    <home-manager/nixos>
     ./programs.nix
     ./window-manager
-    ./programs.nix
     ./zsh.nix
   ];
 

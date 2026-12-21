@@ -5,11 +5,11 @@
 }: let
   sium = pkgs.writeShellScriptBin "rebuild-commit" ''
     set -e
-    pushd ~/mynix-conf/nixos/
+    pushd "$HOME/mynix-conf"
 
-    # Check any changes (tracked or untracked)
-    if git diff --quiet -- '*.nix' && git diff --cached --quiet -- '*.nix' \
-    && [ -z "$(git ls-files --others --exclude-standard -- '*.nix')" ]; then
+    # Check config and dependency changes, including new files.
+    if git diff --quiet -- '*.nix' flake.lock && git diff --cached --quiet -- '*.nix' flake.lock \
+    && [ -z "$(git ls-files --others --exclude-standard -- '*.nix' flake.lock)" ]; then
         echo "No changes detected, exiting."
         popd
         exit 0
@@ -19,14 +19,17 @@
     alejandra . &>/dev/null \
         || ( alejandra . ; echo "formatting failed!" && exit 1)
 
+    # Make new config files visible to Git-backed flakes without staging contents.
+    git add --intent-to-add -- '*.nix' flake.lock
+
     # Shows your changes
-    git diff -U0 -- '*.nix'
+    git diff -U0 -- '*.nix' flake.lock
 
     echo "NixOS Rebuilding..."
 
-    # Rebuild, output simplified errors, log trackebacks
+    # Keep the full build log and show its tail if rebuilding fails.
 
-    sudo nixos-rebuild switch &>nixos-switch.log || { strings nixos-switch.log | grep -i error; exit 1; }
+    sudo nixos-rebuild switch --flake .#Gesicht &>nixos-switch.log || { tail -n 80 nixos-switch.log; exit 1; }
 
     current=$(nixos-rebuild list-generations | awk '$NF == "True" {
         print "gen " $1 " (" $2 " " $3 ")"; exit
