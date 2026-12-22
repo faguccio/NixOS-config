@@ -14,6 +14,7 @@
 
   services.pcscd.enable = true;
   services.dbus.packages = [pkgs.gcr];
+  services.gnome.gnome-keyring.enable = true;
 
   programs.gnupg.agent = {
     enable = true;

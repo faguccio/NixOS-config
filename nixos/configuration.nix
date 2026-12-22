@@ -3,6 +3,7 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 {
   config,
+  lib,
   pkgs,
   ...
 }: {
@@ -102,6 +103,8 @@
   # Enable KVM virtualization
   boot.kernelModules = ["kvm" "kvm-intel"];
   virtualisation.libvirtd.enable = true;
+  # Use patched Cloud Hypervisor until the stable Nixpkgs pin includes the fix.
+  systemd.services.virtchd.path = lib.mkForce [pkgs.unstable.cloud-hypervisor];
 
   # For garbage colection
   nix = {

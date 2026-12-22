@@ -104,6 +104,7 @@ in {
     # vscodium.fhs
 
     syncthing
+    unstable.proton-drive-cli
     bitwarden-desktop
     xfce.thunar
     chromium
