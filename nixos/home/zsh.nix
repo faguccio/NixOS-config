@@ -27,6 +27,7 @@
         ll = "eza -l";
         ls = "eza";
         sus = "systemctl suspend";
+        hib = "systemctl hibernate";
         gis = "git status";
       };
     };
@@ -44,6 +45,7 @@
         ll = "eza -l";
         ls = "eza";
         sus = "systemctl suspend";
+        hib = "systemctl hibernate";
         gis = "git status";
         gc = "git commit";
         gpl = "git pull";

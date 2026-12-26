@@ -131,6 +131,16 @@
   hardware.intel-gpu-tools.enable = true;
   hardware.graphics.enable32Bit = true;
 
+  # Hibernation: use the empty "nix" partition as swap.
+  # Boot with `resume=` pointing at the same partition so the kernel restores
+  # the hibernation image before userspace starts.
+  boot.resumeDevice = "/dev/disk/by-partuuid/c2b4089d-b132-4cf4-8f25-791c00cca3a4";
+  swapDevices = [
+    {
+      device = "/dev/disk/by-partuuid/c2b4089d-b132-4cf4-8f25-791c00cca3a4";
+    }
+  ];
+
   powerManagement = {
     enable = true;
     powertop.enable = true;
