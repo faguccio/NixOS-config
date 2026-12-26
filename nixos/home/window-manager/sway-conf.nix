@@ -138,6 +138,7 @@ in {
           "${modifier}+w" = "kill";
           "${modifier}+semicolon" = "exec 'swaylock -e -f -i ~/Pictures/angry-misato.png; systemctl suspend'";
           "${modifier}+Shift+semicolon" = "exec 'swaylock -e -f -i ~/Pictures/angry-misato.png; systemctl hibernate'";
+          "${modifier}+Shift+Delete" = "exec 'swaylock -e -f -i ~/Pictures/angry-misato.png; systemctl hibernate'";
           "${modifier}+space" = "exec wofi -S run";
 
           "${modifier}+m" = "exec ${brightnessctl}/bin/brightnessctl set 1%";
